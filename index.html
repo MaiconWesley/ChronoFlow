@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ChronoFlow - Jejum Intermitente</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a1931">
+        </head>
+<body>
+    <div id="app-container">
+                <section id="chrono-screen" class="app-screen active">
+            <h1>ChronoFlow</h1>
+
+            <div class="timer-container">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                    <path class="circle" id="progress-circle"
+                        stroke-dasharray="0, 100"
+                        d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                </svg>
+                <div class="timer-value">
+                    <span id="time-display">00:00:00</span>
+                    <p id="status-text">Defina seu Protocolo no Perfil</p>
+                </div>
+            </div>
+
+            <button id="main-action-btn" class="futuristic-btn" disabled>Aguardando Definição</button>
+
+            <div class="protocol-details">
+                <p>Protocolo Atual: <span id="current-protocol-display-chrono">Nenhum</span></p>
+                <p>Janela de Jejum: <span id="fasting-window-display">--</span></p>
+            </div>
+
+            <div id="activity-timeline" class="info-card">
+                <h3>Próximas Atividades:</h3>
+                <ul id="activity-list" class="timeline-list">
+                    <li class="activity-item placeholder">Carregando plano...</li>
+                </ul>
+            </div>
+        </section>
+                        <section id="alimentacao-screen" class="app-screen hidden">
+            <h2 class="screen-title">🍎 Diário Alimentar</h2>
+            
+            <div class="card suggestion-card">
+                <h3>Sugestão de Quebra de Jejum (Baseado no Plano)</h3>
+                <p id="quebra-sugestao-text">---</p>
+            </div>
+            
+            <div class="card journal-card">
+                <h3>Registrar Refeição</h3>
+                <textarea id="food-input" class="futuristic-input" rows="3" placeholder="O que você comeu? Ex: Salada com frango e azeite..."></textarea>
+                <button id="save-food-btn" class="futuristic-btn small-btn accent-btn">Salvar Refeição</button>
+            </div>
+
+            <div class="card journal-card">
+                <h3>Histórico de Refeições</h3>
+                <ul id="food-log-list" class="log-list">
+                    <li class="placeholder">Nenhuma refeição registrada hoje.</li>
+                </ul>
+            </div>
+
+            <div class="card hydration-card">
+                <h3>Monitor de Água</h3>
+                <p>Ingestão Diária: <span id="water-intake">0</span> ml</p>
+                <button id="add-water-btn" class="futuristic-btn small-btn accent-btn">+ 250ml</button>
+                <button id="reset-water-btn" class="futuristic-btn small-btn danger-btn">Resetar Água</button>
+            </div>
+        </section>
+                        <section id="exercicios-screen" class="app-screen hidden">
+            <h2 class="screen-title">🚶 Atividade Física</h2>
+
+            <div class="card activity-card">
+                <h3>Recomendação de Exercício (Protocolo Ativo)</h3>
+                <p class="setting-description">As recomendações são baseadas no seu plano de jejum para maximizar a queima de gordura e preservar a massa muscular.</p>
+                <p id="exercise-advice-text" class="exercise-advice-text">---</p>
+            </div>
+
+            <div class="card stats-card">
+                <h3>Registro de Atividade</h3>
+                <p id="protocol-walk-display">Caminhada Recomendada: ---</p>
+                <p class="setting-description">Use um app externo para monitorar e marque como concluída abaixo.</p>
+                <button class="futuristic-btn">Marcar Caminhada como Concluída</button>
+            </div>
+        </section>
+                        <section id="progresso-screen" class="app-screen hidden">
+            <h2 class="screen-title">📊 Acompanhamento de Peso</h2>
+
+            <div class="card weight-card">
+                <h3>Registrar Novo Peso</h3>
+                <input type="number" id="weight-log-input" class="futuristic-input" placeholder="Novo peso (kg)" step="0.1">
+                <button id="log-weight-btn" class="futuristic-btn small-btn accent-btn">Registrar Peso</button>
+            </div>
+            
+            <div class="card chart-card">
+                <h3>Histórico de Peso</h3>
+                <ul id="weight-log-list" class="log-list">
+                    <li class="placeholder">Nenhum registro de peso encontrado.</li>
+                </ul>
+            </div>
+        </section>
+                        <section id="perfil-screen" class="app-screen hidden">
+            <h2 class="screen-title">👤 Perfil & Configurações</h2>
+
+            <div class="card settings-card">
+                <h3 class="setting-title">Definição do Plano de Jejum</h3>
+                <div class="protocol-selector-group">
+                    <label for="protocol-select" class="futuristic-label">Escolha o Protocolo:</label>
+                    <select id="protocol-select" class="futuristic-select">
+                        <option value="none" disabled>Selecione um Protocolo</option>
+                        <option value="12h">Jejum de 12 Horas</option>
+                        <option value="16h">Jejum de 16 Horas</option>
+                        <option value="20h">Jejum de 20 Horas</option>
+                        <option value="24h">Jejum de 24 Horas (OMAD)</option>
+                        <option value="36h">Jejum de 36 Horas</option>
+                        <option value="48h">Jejum de 48 Horas</option>
+                    </select>
+                    <button id="save-protocol-btn" class="futuristic-btn small-btn">Salvar Plano</button>
+                </div>
+                
+                <p class="current-protocol-display">Plano Ativo: <span id="active-protocol-display">Nenhum</span></p>
+            </div>
+            
+            <button class="futuristic-btn danger-btn" id="reset-app-btn">Resetar Todos os Dados</button>
+        </section>
+        <nav class="nav-bottom">
+            <a href="#" class="nav-item active" data-target="chrono-screen">
+                <span class="icon">⏱️</span>
+            </a>
+            <a href="#" class="nav-item" data-target="alimentacao-screen">
+                <span class="icon">🍎</span>
+            </a>
+            <a href="#" class="nav-item" data-target="exercicios-screen">
+                <span class="icon">🚶</span>
+            </a>
+            <a href="#" class="nav-item" data-target="progresso-screen">
+                <span class="icon">📊</span>
+            </a>
+            <a href="#" class="nav-item" data-target="perfil-screen">
+                <span class="icon">👤</span>
+            </a>
+        </nav>
+            </div>
+            <div id="modal-overlay" class="hidden">
+        <div id="custom-modal">
+            <div class="modal-content">
+                <p id="modal-message"></p>
+                <div class="modal-actions">
+                    <button id="modal-cancel-btn" class="futuristic-btn small-btn danger-btn">Cancelar</button>
+                    <button id="modal-confirm-btn" class="futuristic-btn small-btn accent-btn">Confirmar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+            <div id="toast-container"></div>
+
+    <script src="app.js"></script>
+    <script src="sw-register.js"></script>
+</body>
+</html>
